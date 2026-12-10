@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Result Management System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Student Result Management System</h1>
+    </header>
+
+    <main>
+      <!-- Add Student Form -->
+      <section class="card" id="form-section">
+        <h2>Add Student Result</h2>
+        <form id="student-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="student-name">Student Name</label>
+              <input type="text" id="student-name" placeholder="e.g. John Doe" autocomplete="off" />
+              <span class="error" id="err-name"></span>
+            </div>
+            <div class="form-group">
+              <label for="roll-number">Roll Number</label>
+              <input type="text" id="roll-number" placeholder="e.g. 101" autocomplete="off" />
+              <span class="error" id="err-roll"></span>
+            </div>
+          </div>
+
+          <div class="form-row subjects-row">
+            <div class="form-group">
+              <label for="math">Mathematics <span class="max">(Max: 100)</span></label>
+              <input type="number" id="math" placeholder="0–100" min="0" max="100" />
+              <span class="error" id="err-math"></span>
+            </div>
+            <div class="form-group">
+              <label for="science">Science <span class="max">(Max: 100)</span></label>
+              <input type="number" id="science" placeholder="0–100" min="0" max="100" />
+              <span class="error" id="err-science"></span>
+            </div>
+            <div class="form-group">
+              <label for="english">English <span class="max">(Max: 100)</span></label>
+              <input type="number" id="english" placeholder="0–100" min="0" max="100" />
+              <span class="error" id="err-english"></span>
+            </div>
+            <div class="form-group">
+              <label for="history">History <span class="max">(Max: 100)</span></label>
+              <input type="number" id="history" placeholder="0–100" min="0" max="100" />
+              <span class="error" id="err-history"></span>
+            </div>
+            <div class="form-group">
+              <label for="computer">Computer <span class="max">(Max: 100)</span></label>
+              <input type="number" id="computer" placeholder="0–100" min="0" max="100" />
+              <span class="error" id="err-computer"></span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submit-btn">Add Result</button>
+            <button type="button" id="clear-btn">Clear Form</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Search & Results -->
+      <section class="card" id="results-section">
+        <div class="results-header">
+          <h2>Student Results</h2>
+          <div class="search-box">
+            <input type="text" id="search-input" placeholder="Search by name or roll number…" autocomplete="off" />
+            <button id="clear-search-btn" title="Clear search">✕</button>
+          </div>
+        </div>
+
+        <div id="stats-bar" class="stats-bar hidden">
+          <span id="stat-total"></span>
+          <span id="stat-pass"></span>
+          <span id="stat-fail"></span>
+        </div>
+
+        <div class="table-wrapper">
+          <table id="results-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Roll No.</th>
+                <th>Math</th>
+                <th>Science</th>
+                <th>English</th>
+                <th>History</th>
+                <th>Computer</th>
+                <th>Total</th>
+                <th>%</th>
+                <th>Grade</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="results-body">
+              <!-- Rows injected by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <p id="empty-msg" class="empty-msg">No records found. Add a student above to get started.</p>
+      </section>
+    </main>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div class="modal">
+        <p>Are you sure you want to delete this record?</p>
+        <div class="modal-actions">
+          <button id="confirm-delete-btn" class="btn-danger">Delete</button>
+          <button id="cancel-delete-btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>Student Result Management System &mdash; Data saved in browser localStorage</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
